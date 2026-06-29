@@ -1,81 +1,127 @@
 # A2Hunter
 
-> **Intelligent Real Estate Search & Analysis System**
+> Интеллектуальная система поиска и анализа объектов недвижимости.
 
-A2Hunter is a personal Python project focused on automating real estate search, data collection and market analysis.
+A2Hunter — мой личный pet-проект, который я разрабатываю для автоматизации поиска, сбора, анализа и обработки объявлений о продаже недвижимости.
 
-The project is designed as a scalable platform for collecting listings, storing data, eliminating duplicates and preparing information for future AI-powered analysis.
-
----
-
-## Features
-
-* Collect real estate listings
-* Store data in SQLite
-* Duplicate detection
-* Structured project architecture
-* Logging
-* Environment configuration
-* Data processing
+Цель проекта — создать систему, которая поможет быстро находить интересные объекты, автоматически анализировать объявления, исключать дубликаты, сохранять данные в единую базу и в дальнейшем использовать искусственный интеллект для оценки объектов недвижимости.
 
 ---
 
-## Tech Stack
+# Возможности проекта
 
-* Python
-* SQLite
-* Playwright
-* Loguru
-* Dataclasses
-* Git
+На текущий момент реализовано:
+
+- автоматический сбор объявлений;
+- работа с браузерной автоматизацией;
+- сохранение данных в SQLite;
+- обнаружение дубликатов объявлений;
+- логирование работы приложения;
+- модульная архитектура проекта;
+- настройка через переменные окружения (.env).
+
+Планируется реализовать:
+
+- интеллектуальную оценку объектов недвижимости;
+- анализ изменения цен;
+- Telegram-уведомления;
+- поиск объектов по заданным критериям;
+- фильтрацию объявлений по различным параметрам;
+- интеграцию с AI для анализа привлекательности объекта;
+- веб-интерфейс.
 
 ---
 
-## Project Structure
+# Используемые технологии
 
-```text
-A2Hunter/
+- Python
+- SQLite
+- Playwright
+- Git
+- GitHub
+- Dataclasses
+- Logging
+- Environment Variables (.env)
+
+---
+
+# Архитектура проекта
+
+Проект построен по модульному принципу.
+
+```
+A2Hunter
 │
-├── config/
-├── core/
-├── database/
-├── parser/
-├── services/
-├── tests/
-├── logs/
-├── main.py
-├── requirements.txt
-└── README.md
+├── config/        # настройки приложения
+├── core/          # браузер, логирование
+├── database/      # работа с базой данных
+├── parser/        # получение данных
+├── services/      # бизнес-логика
+├── telegram/      # Telegram-модуль
+├── tests/         # тесты
+├── logs/          # журналы работы
+├── main.py        # точка входа
 ```
 
----
-
-## Current Functionality
-
-* Modular architecture
-* SQLite database
-* Repository layer
-* Logging
-* Listing processing
-* Duplicate checking
-* Environment configuration
+Такой подход позволяет легко расширять функциональность и добавлять новые модули без изменения существующей структуры проекта.
 
 ---
 
-## Roadmap
+# Что было реализовано лично мной
 
-* [x] SQLite integration
-* [x] Modular architecture
-* [x] Logging
-* [x] Repository layer
-* [ ] Telegram notifications
-* [ ] AI-powered listing analysis
-* [ ] Property scoring
-* [ ] REST API
-* [ ] Web interface
+В рамках проекта самостоятельно:
+
+- проектировал архитектуру приложения;
+- разбивал систему на независимые модули;
+- реализовывал взаимодействие компонентов;
+- работал с SQLite;
+- реализовывал поиск и проверку дубликатов;
+- организовал систему логирования;
+- работал с автоматизацией браузера;
+- настраивал Git и GitHub;
+- оформлял проект по стандартам разработки.
+
+При разработке активно использовал современные AI-инструменты как помощника для проектирования, анализа архитектуры и ускорения разработки.
 
 ---
 
-## Purpose
+# Цель проекта
 
-The main goal of this project is to improve Python development skills, software architecture knowledge and build an intelligent platform for real estate market analysis.
+Проект создаётся не как учебное задание, а как полноценная интеллектуальная система, которую в дальнейшем планируется использовать в реальной работе с объектами недвижимости.
+
+Главная задача — разработать масштабируемую платформу, способную автоматически собирать, анализировать и оценивать объекты недвижимости с использованием современных технологий искусственного интеллекта.
+
+---
+
+# Что я получил во время разработки
+
+Во время создания проекта получил практический опыт работы с:
+
+- архитектурой Python-проектов;
+- Git;
+- GitHub;
+- системой контроля версий;
+- модульной разработкой;
+- автоматизацией процессов;
+- работой с базами данных;
+- структурированием больших проектов;
+- применением AI в процессе разработки.
+
+---
+
+# Статус проекта
+
+🟢 Проект находится в активной разработке.
+
+Постепенно добавляются новые возможности, улучшается архитектура и расширяется функциональность.
+
+---
+
+# Автор
+
+**Никита Марченко**
+
+Python Developer • AI Developer
+
+GitHub:
+https://github.com/Marnik-AI

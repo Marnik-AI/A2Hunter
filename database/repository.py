@@ -1,9 +1,8 @@
-from database.database import get_connection
+from database.base_repository import BaseRepository
 from database.models import Listing
 
-
 def add_listing(listing: Listing) -> None:
-    with get_connection() as connection:
+    with BaseRepository.get_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute(
@@ -28,7 +27,7 @@ def add_listing(listing: Listing) -> None:
 
 
 def listing_exists(avito_id: str) -> bool:
-    with get_connection() as connection:
+    with BaseRepository.get_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute(

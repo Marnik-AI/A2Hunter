@@ -1,7 +1,7 @@
 from core.logger import logger
 from database.models import Listing
 from database.repository import add_listing, listing_exists
-from parser.fake_data import get_fake_listings
+from data.fake_data import get_fake_listings
 
 
 class AvitoService:

@@ -14,7 +14,7 @@ def main() -> None:
     logger.info("База данных готова")
 
     service = AvitoService()
-    service.start()
+    service.run()
 
     logger.info("Работа приложения завершена")
 

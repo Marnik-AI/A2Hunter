@@ -1,17 +1,28 @@
 from core.logger import logger
-from parser.fake_data import get_fake_listings
+from database.models import Listing
 from database.repository import add_listing, listing_exists
+from parser.fake_data import get_fake_listings
 
 
 class AvitoService:
+    """Сервис обработки объявлений Avito."""
 
-    def start(self):
-        listings = get_fake_listings()
+    def run(self) -> None:
+        """Запускает обработку объявлений."""
+        listings = self._load_listings()
 
         for listing in listings:
-            if listing_exists(listing.avito_id):
-                logger.info(f"Дубль: {listing.title}")
-                continue
+            self._process_listing(listing)
 
-            add_listing(listing)
-            logger.info(f"Новое объявление сохранено: {listing.title}")
+    def _load_listings(self) -> list[Listing]:
+        """Загружает объявления из источника данных."""
+        return get_fake_listings()
+
+    def _process_listing(self, listing: Listing) -> None:
+        """Обрабатывает одно объявление."""
+        if listing_exists(listing.avito_id):
+            logger.info(f"Дубль: {listing.title}")
+            return
+
+        add_listing(listing)
+        logger.info(f"Новое объявление сохранено: {listing.title}")

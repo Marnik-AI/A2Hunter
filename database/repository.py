@@ -1,11 +1,9 @@
-import sqlite3
-
-from database.database import DB_PATH
+from database.database import get_connection
 from database.models import Listing
 
 
 def add_listing(listing: Listing) -> None:
-    with sqlite3.connect(DB_PATH) as connection:
+    with get_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute(
@@ -30,7 +28,7 @@ def add_listing(listing: Listing) -> None:
 
 
 def listing_exists(avito_id: str) -> bool:
-    with sqlite3.connect(DB_PATH) as connection:
+    with get_connection() as connection:
         cursor = connection.cursor()
 
         cursor.execute(

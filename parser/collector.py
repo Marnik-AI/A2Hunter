@@ -1,6 +1,8 @@
+from config.settings import AVITO_URL
 from core.browser import close_browser, get_page
 from core.logger import logger
-from config.settings import AVITO_URL
+from parser.html_loader import HtmlLoader
+
 
 class ListingCollector:
     """Сборщик страниц с объявлениями."""
@@ -12,6 +14,9 @@ class ListingCollector:
         try:
             title = page.title()
             text = page.locator("body").inner_text()
+
+            loader = HtmlLoader()
+            loader.save_page_text("avito_page.txt", text)
 
             logger.info(f"Заголовок страницы: {title}")
 

@@ -1,13 +1,13 @@
 from core.browser import close_browser, get_page
 from core.logger import logger
-
+from config.settings import AVITO_URL
 
 class ListingCollector:
     """Сборщик страниц с объявлениями."""
 
     def collect(self) -> str:
         """Открывает Avito и возвращает текст страницы."""
-        playwright, browser, page = get_page("https://www.avito.ru")
+        playwright, browser, page = get_page(AVITO_URL)
 
         try:
             title = page.title()

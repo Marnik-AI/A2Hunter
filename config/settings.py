@@ -12,3 +12,5 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 SCAN_INTERVAL = int(os.getenv("SCAN_INTERVAL"))
 
 LOG_LEVEL = os.getenv("LOG_LEVEL")
+
+AVITO_URL = os.getenv("AVITO_URL")

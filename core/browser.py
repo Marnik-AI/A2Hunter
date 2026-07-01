@@ -1,22 +1,18 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
 
-def open_test_page():
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
-        page = browser.new_page()
+def get_page(url: str, headless: bool = False) -> tuple[Playwright, Browser, Page]:
+    """Открывает страницу через Playwright и возвращает объекты браузера."""
+    playwright = sync_playwright().start()
+    browser = playwright.chromium.launch(headless=headless)
+    page = browser.new_page()
 
-        page.goto("https://www.avito.ru", wait_until="domcontentloaded")
-        page.wait_for_timeout(3000)
+    page.goto(url, wait_until="domcontentloaded")
 
-        title = page.title()
-        text = page.locator("body").inner_text()
+    return playwright, browser, page
 
-        print("TITLE:", title)
 
-        if "Доступ ограничен" in text:
-            print("AVITO_BLOCKED")
-        else:
-            print("AVITO_OK")
-
-        browser.close()
+def close_browser(playwright: Playwright, browser: Browser) -> None:
+    """Закрывает браузер и останавливает Playwright."""
+    browser.close()
+    playwright.stop()

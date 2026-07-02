@@ -1,4 +1,4 @@
-from config.settings import AVITO_URL
+from config.settings import AVITO_SEARCH_URL
 from core.browser import close_browser, get_page
 from core.logger import logger
 from parser.html_loader import HtmlLoader
@@ -9,7 +9,7 @@ class ListingCollector:
 
     def collect(self):
         """Открывает Avito и возвращает текст страницы."""
-        playwright, browser, page = get_page(AVITO_URL)
+        playwright, browser, page = get_page(AVITO_SEARCH_URL)
 
         try:
             title = page.title()

@@ -14,3 +14,5 @@ SCAN_INTERVAL = int(os.getenv("SCAN_INTERVAL"))
 LOG_LEVEL = os.getenv("LOG_LEVEL")
 
 AVITO_URL = os.getenv("AVITO_URL")
+
+AVITO_SEARCH_URL = os.getenv("AVITO_SEARCH_URL")

@@ -21,3 +21,14 @@ class HtmlLoader:
         file_path.write_text(text, encoding="utf-8")
         logger.info(f"Текст сохранён: {file_path}")
         return file_path
+
+    def copy_to_samples(self, source_path: Path, filename: str) -> Path:
+        samples_path = Path("samples/pages")
+        samples_path.mkdir(parents=True, exist_ok=True)
+
+        target_path = samples_path / filename
+        target_path.write_text(source_path.read_text(encoding="utf-8"), encoding="utf-8")
+
+        logger.info(f"Образец страницы сохранён: {target_path}")
+
+        return target_path

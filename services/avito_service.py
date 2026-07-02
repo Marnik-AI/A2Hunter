@@ -3,6 +3,8 @@ from database.models import Listing
 from database.repository import add_listing, listing_exists
 from parser.collector import ListingCollector
 from parser.filter import ListingFilter
+from parser.details_loader import DetailsLoader
+from parser.details_extractor import DetailsExtractor
 
 class AvitoService:
     """Сервис обработки объявлений Avito."""
@@ -10,6 +12,17 @@ class AvitoService:
     def run(self) -> None:
         """Запускает обработку объявлений."""
         listings = self._load_listings()
+
+        if listings:
+            first_listing = listings[0]
+
+            details_loader = DetailsLoader()
+            details_extractor = DetailsExtractor()
+
+            details_html = details_loader.load(first_listing.url)
+            details = details_extractor.extract(details_html)
+
+            logger.info(f"Детали первого объявления: {details}")
 
         listing_filter = ListingFilter()
 

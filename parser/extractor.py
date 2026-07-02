@@ -1,7 +1,7 @@
 import re
 
 from bs4 import BeautifulSoup, Tag
-
+from core.logger import logger
 from database.models import Listing
 from parser.normalizer import ListingNormalizer
 
@@ -23,6 +23,11 @@ class ListingExtractor:
 
             if listing:
                 listings.append(listing)
+            else:
+                logger.debug("Карточка пропущена: не удалось извлечь данные")
+
+        logger.info(f"Найдено карточек в HTML: {len(cards)}")
+        logger.info(f"Успешно извлечено объявлений: {len(listings)}")
 
         return listings
 

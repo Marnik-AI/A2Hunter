@@ -10,6 +10,17 @@ class DetailsLoader:
 
         try:
             html = page.content()
+            from pathlib import Path
+
+            Path("samples/details").mkdir(parents=True, exist_ok=True)
+
+            with open(
+                    "samples/details/detail_sample.html",
+                    "w",
+                    encoding="utf-8",
+            ) as file:
+                file.write(html)
+
             logger.info(f"Детальная страница загружена: {url}")
 
             return html

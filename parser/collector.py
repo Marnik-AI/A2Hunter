@@ -14,9 +14,11 @@ class ListingCollector:
         try:
             title = page.title()
             text = page.locator("body").inner_text()
+            html = page.content()
 
             loader = HtmlLoader()
-            loader.save_page_text("avito_page.txt", text)
+            loader.save_text("avito_page.txt", text)
+            loader.save_html("avito_page.html", html)
 
             logger.info(f"Заголовок страницы: {title}")
 

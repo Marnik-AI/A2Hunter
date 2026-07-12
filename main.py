@@ -22,7 +22,7 @@ def run_parser() -> None:
 
 
 def main() -> None:
-    print("\nA2Hunter AI")
+    print("\nA2Hunter AI")1
     print("1 — Запустить AI-анализ недвижимости")
     print("2 — Запустить старый парсер A2Hunter")
 

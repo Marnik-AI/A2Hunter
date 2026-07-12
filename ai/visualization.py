@@ -178,6 +178,52 @@ def save_all_visualizations(
 
     return created_files
 
+def show_saved_visualizations() -> None:
+    """Последовательно открывает сохранённые графики."""
+
+    graph_files = [
+        ("Метод локтя", "elbow_method.png"),
+        ("Кластеризация K-Means", "kmeans_clusters.png"),
+        ("Кластеризация DBSCAN", "dbscan_clusters.png"),
+        (
+            "Агломеративная кластеризация",
+            "agglomerative_clusters.png",
+        ),
+        (
+            "Сравнение алгоритмов",
+            "clustering_comparison.png",
+        ),
+    ]
+
+    missing_files = [
+        filename
+        for _, filename in graph_files
+        if not (RESULTS_DIR / filename).exists()
+    ]
+
+    if missing_files:
+        print("\nНе найдены графики:")
+        for filename in missing_files:
+            print(f"- {filename}")
+
+        print("Сначала запустите полный AI-анализ.")
+        return
+
+    print("\nПросмотр графиков.")
+    print("Закрывайте текущее окно, чтобы открыть следующий график.")
+
+    for title, filename in graph_files:
+        image_path = RESULTS_DIR / filename
+        image = plt.imread(image_path)
+
+        plt.figure(figsize=(12, 8))
+        plt.imshow(image)
+        plt.axis("off")
+        plt.title(title)
+        plt.tight_layout()
+        plt.show()
+        plt.close()
+
 
 if __name__ == "__main__":
     from ai.loader import load_dataset

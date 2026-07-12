@@ -3,37 +3,47 @@ from core.logger import logger
 from database.database import init_database
 from services.avito_service import AvitoService
 from ai.pipeline import run_pipeline
-
-
-def run_parser() -> None:
-    """Запускает старый режим A2Hunter — сбор объявлений."""
-    logger.info(f"{APP_NAME} запущен")
-
-    if DEBUG:
-        logger.info("Режим отладки включён")
-
-    init_database()
-    logger.info("База данных готова")
-
-    service = AvitoService()
-    service.run()
-
-    logger.info("Работа приложения завершена")
+from ai.visualization import show_saved_visualizations
 
 
 def main() -> None:
-    print("\nA2Hunter AI")1
-    print("1 — Запустить AI-анализ недвижимости")
-    print("2 — Запустить старый парсер A2Hunter")
+    """Главное меню приложения A2Hunter AI."""
 
-    choice = input("\nВыберите режим работы: ").strip()
+    while True:
+        print("\n" + "=" * 55)
+        print("A2Hunter AI")
+        print("Интеллектуальный анализ объектов недвижимости")
+        print("=" * 55)
 
-    if choice == "1":
-        run_pipeline()
-    elif choice == "2":
-        run_parser()
-    else:
-        print("Неверный выбор. Запустите программу ещё раз.")
+        print("1 — Запустить полный AI-анализ")
+        print("2 — Просмотреть сохранённые графики")
+        print("3 — Запустить старый парсер A2Hunter")
+        print("0 — Выйти")
+
+        choice = input("\nВыберите режим работы: ").strip()
+
+        if choice == "1":
+            run_pipeline()
+
+            show_choice = input(
+                "\nОткрыть полученные графики? (да/нет): "
+            ).strip().lower()
+
+            if show_choice in {"да", "д", "yes", "y"}:
+                show_saved_visualizations()
+
+        elif choice == "2":
+            show_saved_visualizations()
+
+        elif choice == "3":
+            run_parser()
+
+        elif choice == "0":
+            print("\nРабота A2Hunter AI завершена.")
+            break
+
+        else:
+            print("\nНеверный выбор. Введите 0, 1, 2 или 3.")
 
 
 if __name__ == "__main__":

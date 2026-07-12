@@ -110,9 +110,8 @@ def print_results(result: ClusteringResult):
 
 
 if __name__ == "__main__":
-
-    from loader import load_dataset
-    from preprocess import preprocess_dataset
+    from ai.loader import load_dataset
+    from ai.preprocess import preprocess_dataset
 
     dataset = load_dataset()
 

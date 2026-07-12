@@ -127,7 +127,7 @@ def describe_preprocessing(
 
 
 if __name__ == "__main__":
-    from loader import load_dataset
+    from ai.loader import load_dataset
 
     dataset = load_dataset()
     preprocessing_result = preprocess_dataset(dataset)

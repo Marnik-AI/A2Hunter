@@ -1,8 +1,8 @@
-from loader import load_dataset, describe_dataset
-from preprocess import preprocess_dataset, describe_preprocessing
-from clustering import run_clustering, print_results
-from visualization import save_all_visualizations
-from report import save_report
+from ai.loader import load_dataset, describe_dataset
+from ai.preprocess import preprocess_dataset, describe_preprocessing
+from ai.clustering import run_clustering, print_results
+from ai.visualization import save_all_visualizations
+from ai.report import save_report
 
 
 def run_pipeline() -> None:

@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 
-from clustering import ClusteringResult
+from ai.clustering import ClusteringResult
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -180,9 +180,9 @@ def save_all_visualizations(
 
 
 if __name__ == "__main__":
-    from loader import load_dataset
-    from preprocess import preprocess_dataset
-    from clustering import run_clustering
+    from ai.loader import load_dataset
+    from ai.preprocess import preprocess_dataset
+    from ai.clustering import run_clustering
 
     dataset = load_dataset()
     processed = preprocess_dataset(dataset)

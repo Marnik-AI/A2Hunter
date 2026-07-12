@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from clustering import ClusteringResult
+from ai.clustering import ClusteringResult
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
